@@ -21,6 +21,6 @@ redis:
 
 tagSufix: 
 replicas: 1
-version: v3.4-SANDBOX
+version: v3.4
 repo: eeacms
 # Other Variables
