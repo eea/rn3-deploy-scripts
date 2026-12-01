@@ -12,3 +12,4 @@ ingress/
 
 # Ignore any file named *.prv anywhere in the repo
 *.prv
+*.age
