@@ -517,3 +517,4 @@ ssh-keygen -t ed25519 -C "sotav@keyes.be"
 
 age -R ~/.ssh/id_ed25519.pub .secrets.prv > .secrets.prv.age
 age -d -i ~/.ssh/id_ed25519 .secrets.prv.age > .secrets_decrypted.prv
+rm -Rf .secrets_decrypted.prv  .secrets.prv.age
