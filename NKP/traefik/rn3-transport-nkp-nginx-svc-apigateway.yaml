@@ -6,7 +6,8 @@ metadata:
   annotations:
     nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
     nginx.ingress.kubernetes.io/server-snippet: |
-      if ($uri ~* ^/actuator) {
+      location ~* "/actuator" {
+        deny all;
         return 403;
       }
     nginx.ingress.kubernetes.io/configuration-snippet: |

@@ -5,7 +5,8 @@ metadata:
   name: ingress-apigateway
   annotations:
     nginx.ingress.kubernetes.io/server-snippet: |
-      if ($uri ~* ^/actuator) {
+      location ~* "/actuator" {
+        deny all;
         return 403;
       }
     nginx.ingress.kubernetes.io/configuration-snippet: |
@@ -16,9 +17,11 @@ metadata:
       more_set_headers "Referrer-Policy: no-referrer";
       more_set_headers "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload";
       more_set_headers "Feature-Policy: camera 'self'; microphone 'self'";
-      more_set_headers "Access-Control-Allow-Origin: * ";
+      more_set_headers "Access-Control-Allow-Origin: https://reportnet.europa.eu";
     nginx.ingress.kubernetes.io/cors-allow-methods: PUT, GET, POST, OPTIONS
-    nginx.ingress.kubernetes.io/proxy-body-size: "100m" #-> 3G
+    nginx.ingress.kubernetes.io/proxy-body-size: "11g"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
 spec:
   rules:
   - host: api.reportnet.europa.eu
